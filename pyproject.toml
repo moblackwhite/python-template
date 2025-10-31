@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "awesome-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.hatchling.build.targets.wheel]
+packages = ["src/awesome_app"]
+
+[tool.ruff]
+# 目标 Python 版本（影响规则与语法判断）
+target-version = "py313"
+# 行宽
+line-length = 100
+# 源码根目录（与你的 src 布局保持一致）
+src = ["src"]
+
+# 忽略路径（类似 .gitignore）
+exclude = [
+  ".venv",
+  "build",
+  "dist",
+  ".pytest_cache",
+]
+
+[tool.ruff.lint]
+# 常用规则集：E/W=pycodestyle, F=pyflakes, I=isort, N=naming,
+# B=bugbear, UP=pyupgrade, SIM=simplify, C90=复杂度
+select = ["E", "W", "F", "I", "N", "B", "UP", "SIM", "C90"]
+# 与某些格式化风格冲突时可忽略 E203 等
+ignore = ["E203"]
+
+# 单文件/目录差异化忽略（按需）
+per-file-ignores = { "tests/**.py" = ["S101"] }
+
+[tool.ruff.lint.isort]
+# isort 的 Ruff 等价配置
+known-first-party = ["awesome_app"]
+
+[tool.ruff.format]
+# 使用 Ruff 内置 formatter（等价于 Black 的角色）
+quote-style = "double"   # "double" 或 "single"
+indent-style = "space"   # "space" 或 "tab"
+line-ending = "lf"       # "lf" / "crlf" / "native"
